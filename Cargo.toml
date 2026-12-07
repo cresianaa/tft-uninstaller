@@ -1,0 +1,16 @@
+[package]
+name = "tft-uninstaller"
+version = "1.0.0"
+edition = "2024"
+description = "Lightweight Windows CLI/TUI to remove and block Teamfight Tactics (Live / PBE) without touching League of Legends."
+
+[dependencies]
+serde_json = { version = "1", default-features = false, features = ["std"] }
+
+# Aggressive size optimization for a minimal standalone Windows executable.
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
